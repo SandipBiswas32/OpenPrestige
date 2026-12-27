@@ -39,7 +39,9 @@ final class ImGuiNative {
             } catch (NoSuchAlgorithmException error) {
                 throw new IOException("SHA-256 is unavailable", error);
             }
-            Path directory = AppPaths.runtime().resolve("imgui").resolve(platform).resolve(digest);
+            // Android's linker only loads libraries from app-private /data paths, not from /storage/emulated/0 (where HOME points).
+            Path base = android ? Path.of(System.getProperty("java.io.tmpdir")).resolve("openprestige") : AppPaths.runtime();
+            Path directory = base.resolve("imgui").resolve(platform).resolve(digest);
             Files.createDirectories(directory);
             Path library = directory.resolve(filename);
             if (!Files.isRegularFile(library)) {
