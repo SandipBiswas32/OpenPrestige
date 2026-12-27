@@ -27,8 +27,8 @@ jobs:
       - name: Check the arm64 binding is inside the jar
         run: |
           ls build/libs
-          unzip -l build/libs/prestige-*.jar | grep android-aarch64
+          unzip -l build/libs/prestige-0.1.0.jar | grep android-aarch64
       - uses: actions/upload-artifact@v4
         with:
           name: prestige-android
-          path: build/libs/prestige-*.jar
+          path: build/libs/prestige-0.1.0.jar
